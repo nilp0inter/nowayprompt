@@ -34,7 +34,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1::{
     Layer, ZwlrLayerShellV1,
 };
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{
-    Anchor, KeyboardInteractivity, ZwlrLayerSurfaceV1,
+    KeyboardInteractivity, ZwlrLayerSurfaceV1,
 };
 
 // --- Fonts -------------------------------------------------------------------
@@ -672,7 +672,6 @@ impl Surface {
             .as_ref()
             .ok_or_else(|| FrontendError::Init("no layer surface".into()))?;
         layer_surface.set_keyboard_interactivity(KeyboardInteractivity::Exclusive);
-        layer_surface.set_anchor(Anchor::Top | Anchor::Bottom | Anchor::Left | Anchor::Right);
         layer_surface.set_size(surface.width, surface.height);
         surface
             .wl_surface
